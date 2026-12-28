@@ -4,8 +4,8 @@ import base64
 from io import BytesIO
 import numpy as np
 import pandas as pd
-from langchain_google_genai import GoogleGenerativeAI
 from langchain_core.prompts import PromptTemplate
+from llm import complete
 import utils
 
 
@@ -56,7 +56,7 @@ def hypothesis_testing(df, llm, instructions):
         data_overview=data_overview, 
         instructions=instructions
     )
-    code = utils.cleanCode(llm.invoke(hypothesis_testing_prompt))
+    code = utils.cleanCode(complete(llm, hypothesis_testing_prompt))
     print("CODE: ", code)
     
     try:

@@ -1,5 +1,5 @@
 from flask import Flask, jsonify, request
-from langchain_google_genai import GoogleGenerativeAI
+from llm import build_model
 import os
 from dotenv import load_dotenv
 import clean
@@ -16,13 +16,7 @@ app = Flask(__name__)
 
 load_dotenv()
 
-api_key = os.getenv("GEMINI_API_KEY")
-
-llm = GoogleGenerativeAI(
-    model="gemini-3.8-flash",
-    google_api_key=api_key,
-    temperature=0.7,
-)
+llm = build_model(temperature=0.7)
 
 UPLOAD_FOLDER = 'uploads'
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)

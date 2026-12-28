@@ -1,7 +1,7 @@
 import os
 from dotenv import load_dotenv
 from langchain_core.prompts import PromptTemplate
-from langchain_google_genai import GoogleGenerativeAI
+from llm import complete
 import utils
 import pandas as pd
 import numpy as np
@@ -36,7 +36,7 @@ def data_clean(df, llm, file_path):
     data_overview = utils.overview_data(df)
     clean_data_prompt = clean_data_prompt_template.format(data_overview=data_overview)
     try:
-        raw_output = llm.invoke(clean_data_prompt)
+        raw_output = complete(llm, clean_data_prompt)
     except Exception as e:
         return jsonify({"error": "LLM request failed: " + str(e)}), 502
     llm_output = utils.cleanCode(str(raw_output))
