@@ -1,5 +1,6 @@
 from flask import jsonify
 from langchain_core.prompts import PromptTemplate
+from llm import complete
 import utils
 import json
 import io
@@ -48,7 +49,7 @@ def chatllm(data, llm):
         history=new_history,
         data_overview=data_overview
     )
-    llm_output = utils.cleanCode(llm.invoke(chat_prompt))
+    llm_output = utils.cleanCode(complete(llm, chat_prompt))
     try:
         json_output = json.loads(llm_output)
         reply = json_output['reply']

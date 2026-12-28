@@ -1,7 +1,7 @@
 import os
 from dotenv import load_dotenv
 from langchain_core.prompts import PromptTemplate
-from langchain_google_genai import GoogleGenerativeAI
+from llm import complete
 import utils
 import pandas as pd
 import numpy as np
@@ -58,5 +58,5 @@ Here are the p-values of the tests that the scientist ran:
 
 def summarize(cleaning_summary, potential_relationships, p_values_summary, llm):
     summarize_prompt = summarize_prompt_template.format(cleaning_summary=cleaning_summary, potential_relationships=potential_relationships, p_values_summary=p_values_summary)
-    llm_output = utils.cleanCode(llm.invoke(summarize_prompt))
+    llm_output = utils.cleanCode(complete(llm, summarize_prompt))
     return llm_output
