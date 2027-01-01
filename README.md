@@ -16,7 +16,7 @@ Video demo: https://youtu.be/DR2BjuHC1mY
 
 Prerequisites: Node.js, Python 3, and a Gemini API key (see [Environment Setup](#environment-setup)).
 
-- Backend (Flask, port 5000): `pip install -r requirements.txt`, then `python api/index.py` — full steps in [Getting started](#getting-started).
+- Backend (Flask, port 5000): `pip install -r requirements.txt`, then `cd api && python app.py` — full steps in [Getting started](#getting-started).
 - Frontend (Next.js, port 3000): `npm install`, then `npm run dev`, and open http://localhost:3000.
 
 ## Features
